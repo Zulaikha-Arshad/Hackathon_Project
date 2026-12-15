@@ -1,0 +1,9 @@
+{
+  "name": "shifacare-ai-booking",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "dotenv": "^16.4.5", "express": "^5.0.0", "pg": "^8.12.0" }
+}

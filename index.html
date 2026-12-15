@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShifaCare Family Clinic — Booking Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><path d='M42 22h16v20h20v16H58v20H42V58H22V42h20z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2a29;--teal:#0f766e;--teal2:#0b5f59;--mist:#eaf2f0;--paper:#fbfdfc;--line:#d8e5e2;--mute:#587672;--saf:#e9a23b;--saf-bg:#fdf3df;--bad:#b42318;--ok:#15803d;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 'Instrument Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--mist)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:600;transition:background .15s,transform .05s}
+.btn:hover{background:var(--mist)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal2)}
+.btn.bad{color:var(--bad);border-color:#f1c9c5}.btn.sm{padding:5px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:700;font-size:20px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;fill:#fff}
+
+/* login */
+.login{min-height:100%;display:grid;grid-template-columns:1.05fr 1fr}
+.hero{background:var(--ink);color:#e6f3f1;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero .logo{color:#fff}
+.hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.05;color:#fff;max-width:11em}
+.hero p{max-width:30em;color:#a9c7c3}
+.hero .demo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:16px;max-width:30em}
+.hero .demo b{display:block;margin-bottom:6px;color:#fff}.hero .demo div{display:flex;flex-wrap:wrap;gap:8px}
+.hero .demo button{background:transparent;color:#d6ebe8;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;font-size:13px}
+.hero .demo button:hover{background:var(--saf);color:var(--ink);border-color:var(--saf)}
+.formside{display:grid;place-items:center;padding:32px;background:var(--paper)}
+.formside form{width:100%;max-width:380px;display:grid;gap:14px}
+.formside h2{font-size:30px}.formside label{display:grid;gap:5px;font-weight:600;font-size:13.5px}
+input,select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus{outline:3px solid #b9e0db;border-color:var(--teal)}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+
+/* shell */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.date{background:var(--saf-bg);color:#7a4d06;border:1px solid #f1d9a8;padding:5px 12px;border-radius:999px;font-weight:600;font-size:13.5px}
+.who{color:var(--mute);font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:20px 24px;height:calc(100vh - 62px);min-height:560px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-height:0}
+.ph{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ph h2{font-size:19px}.ph small{color:var(--mute)}
+
+/* chat */
+#msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{display:flex;flex-direction:column;gap:8px;max-width:86%}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.b{padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.bot .b{background:var(--mist);border-bottom-left-radius:4px}
+.me .b{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--teal);color:var(--teal2);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px}
+.chip:hover{background:var(--teal);color:#fff}.chip:disabled{opacity:.45}
+.slip{width:min(340px,100%);background:#fff;border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+.slip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--saf)}
+.slip .in{padding:14px 16px 14px 22px;display:grid;gap:6px}
+.slip .t{font-family:Fraunces,serif;font-weight:700;font-size:16px}
+.slip .dr{color:var(--mute);font-size:14px}
+.slip .old{color:var(--mute);text-decoration:line-through;font-size:14px}
+.slip .new{font-weight:600;font-size:16px;color:var(--teal2)}
+.slip .acts{display:flex;gap:8px;padding:12px 16px 14px 22px;border-top:2px dashed var(--line)}
+.slip.done{opacity:.6}.slip.done .t:after{content:" · answered";font:400 13px 'Instrument Sans';color:var(--mute)}
+.status{display:flex;align-items:center;gap:10px;color:var(--teal2);font-weight:500;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:999px;align-self:flex-start}
+.spin{width:16px;height:16px;border:2.5px solid #b9e0db;border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sugg{display:flex;gap:8px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none}
+.sugg button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--mute)}
+.sugg button:hover{border-color:var(--teal);color:var(--teal2)}
+.composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.composer input{flex:1}
+
+/* appointments */
+#appts{overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.ap{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:grid;gap:6px}
+.ap.x{opacity:.55}
+.ap .when{font-family:Fraunces,serif;font-weight:700;font-size:20px;line-height:1.15}
+.ap .dn{font-weight:600}.ap .sp{color:var(--mute);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.tag.BOOKED{background:#dcf3e4;color:var(--ok)}.tag.CANCELLED{background:#fde4e1;color:var(--bad)}
+.ap .row{display:flex;gap:8px;margin-top:4px;align-items:center;justify-content:space-between}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+
+/* reception */
+.adm{padding:20px 24px;display:grid;gap:18px;max-width:1280px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.stat b{font:700 30px Fraunces,serif;display:block}.stat span{color:var(--mute);font-size:13.5px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.filters label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:170px}
+.tw{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:12px 16px;background:var(--mist)}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.hist{color:var(--mute);font-size:13px;display:grid;gap:2px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:12px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+
+@media (max-width:900px){
+ .login{grid-template-columns:1fr}.hero{padding:28px;gap:22px}.hero h1{font-size:34px}
+ .main{grid-template-columns:1fr;height:auto;padding:12px}
+ .panel.chat{height:76vh;min-height:520px}.panel.ap-p{max-height:none}
+ .stats{grid-template-columns:repeat(2,1fr)}.top{padding:10px 14px}.adm{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const sd = s => { const d = new Date(s.slice(0, 10) + 'T00:00:00Z'); return `${D3[d.getUTCDay()]} ${d.getUTCDate()} ${M3[d.getUTCMonth()]}`; };
+const at = s => s.slice(11, 16);
+const LOGO = '<i><svg viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg></i>';
+let me = null, today = '', sending = false, timer = null;
+
+async function api(u, body) {
+  const r = await fetch(u, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Request failed'), { status: r.status });
+  return j;
+}
+function toast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2800); }
+async function logout() { clearInterval(timer); await api('/api/logout', {}); me = null; loginView(); }
+const topbar = () => `<div class="top"><div class="logo">${LOGO}ShifaCare</div><div class="r"><span class="date">Clinic date: ${esc(today.replace(/^(\w{3})\w* (\d+) (\w{3})\w* (\d+)$/, '$1 $2 $3 $4'))}</span><span class="who">${esc(me.name)}</span><button class="btn sm" id="lo">Log out</button></div></div>`;
+
+/* ---------- login ---------- */
+function loginView() {
+  const demo = [['Bilal', 'bilal'], ['Usama', 'usama'], ['Rabia', 'rabia'], ['Hira', 'hira'], ['Reception', 'reception']];
+  app.innerHTML = `<div class="login"><section class="hero"><div class="logo">${LOGO}ShifaCare Family Clinic</div>
+    <div><h1>Book, move or cancel — just say it.</h1><p style="margin-top:16px">Tell our assistant what you need in English or Roman Urdu. It checks the real schedule, shows you exactly what will change, and only acts after you confirm.</p></div>
+    <div class="demo"><b>Demo accounts — tap to fill</b><div>${demo.map(([n, k]) => `<button type="button" data-e="${k}">${n}</button>`).join('')}</div></div></section>
+    <section class="formside"><form id="lf"><h2>Welcome back</h2>
+    <label>Email<input id="em" type="email" autocomplete="username" required placeholder="you@shifacare.example"></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="er" role="alert"></div><button class="btn pri" id="lb">Log in</button></form></section></div>`;
+  app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { $('#em').value = b.dataset.e + '@shifacare.example'; $('#pw').value = 'Demo123!'; $('#lb').focus(); });
+  $('#lf').onsubmit = async e => {
+    e.preventDefault(); $('#lb').disabled = true; $('#lb').textContent = 'Logging in…'; $('#er').textContent = '';
+    try { await api('/api/login', { email: $('#em').value, password: $('#pw').value }); await boot(); }
+    catch (x) { $('#er').textContent = x.message; $('#lb').disabled = false; $('#lb').textContent = 'Log in'; }
+  };
+}
+
+/* ---------- patient ---------- */
+function patientView() {
+  app.innerHTML = topbar() + `<div class="main">
+   <section class="panel chat"><div class="ph"><div><h2>Booking assistant</h2><small>English or Roman Urdu</small></div></div>
+    <div id="msgs" aria-live="polite"></div>
+    <div class="sugg" id="sg"></div>
+    <form class="composer" id="cf"><input id="inp" autocomplete="off" placeholder="e.g. Move my appointment to Friday, same time" aria-label="Message"><button class="btn pri" id="sb">Send</button></form></section>
+   <section class="panel ap-p"><div class="ph"><h2>My appointments</h2></div><div id="appts"></div></section></div>`;
+  $('#lo').onclick = logout;
+  $('#cf').onsubmit = e => { e.preventDefault(); send($('#inp').value); };
+  const S = ['Move my appointment to Friday, same time', 'Book the dentist on Wednesday at 4', 'Is Dr. Nadia free tomorrow?', 'parson busy hoon, Friday kar do', 'Cancel my appointment'];
+  $('#sg').innerHTML = S.map(s => `<button type="button">${esc(s)}</button>`).join('');
+  $('#sg').querySelectorAll('button').forEach(b => b.onclick = () => send(b.textContent));
+  loadAppts(); loadChat();
+}
+async function loadAppts() {
+  const list = await api('/api/appointments');
+  const el = $('#appts'); if (!el) return;
+  const act = a => a.status === 'BOOKED' && a.start.slice(0, 10) >= todayISO;
+  el.innerHTML = list.length ? list.map(a => `<div class="ap ${a.status === 'CANCELLED' ? 'x' : ''}">
+    <div class="when">${sd(a.start)} · ${at(a.start)}</div><div class="dn">${esc(a.doctorName)}</div><div class="sp">${esc(a.spec)}${a.reason ? ' — ' + esc(a.reason) : ''}</div>
+    <div class="row"><span class="tag ${a.status}">${a.status === 'BOOKED' ? 'Booked' : 'Cancelled'}</span>
+    ${act(a) ? `<span><button class="btn sm" data-r="${a.id}" data-w="${sd(a.start)}">Reschedule</button> <button class="btn sm bad" data-c="${a.id}" data-w="${sd(a.start)}" data-d="${esc(a.doctorName)}">Cancel</button></span>` : ''}</div></div>`).join('')
+    : '<div class="empty">No appointments yet.<br>Ask the assistant to book one.</div>';
+  el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { $('#inp').value = `Move my ${b.dataset.w} appointment to `; $('#inp').focus(); });
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => send(`Cancel my appointment with ${b.dataset.d} on ${b.dataset.w}`));
+}
+let todayISO = '2026-12-15';
+async function loadChat() {
+  const rows = await api('/api/messages');
+  if (!rows.length) bubble({ role: 'assistant', content: `Assalam o Alaikum, ${me.name.split(' ')[0]}! I can book, move or cancel your appointments. Nothing changes until you confirm.\n\nTry: “Move my appointment to Friday, same time.”` });
+  rows.forEach(bubble);
+}
+function bubble(m) {
+  const el = document.createElement('div'), meta = m.meta || {};
+  el.className = 'msg ' + (m.role === 'user' ? 'me' : 'bot');
+  el.innerHTML = `<div class="b">${rich(m.content)}</div>`;
+  if (meta.card) el.append(slip(meta.card));
+  if (meta.chips && meta.chips.length) el.append(chipsEl(meta.chips));
+  $('#msgs').append(el); $('#msgs').scrollTop = 1e9;
+}
+function slip(c) {
+  const d = document.createElement('div'), T = { book: 'New appointment', reschedule: 'Reschedule appointment', cancel: 'Cancel appointment' }[c.kind];
+  d.className = 'slip' + (c.active ? '' : ' done');
+  d.innerHTML = `<div class="in"><div class="t">${T}</div><div class="dr">${esc(c.doctor)}</div>
+   ${c.old ? `<div class="${c.kind === 'cancel' ? 'new' : 'old'}">${esc(c.old)}</div>` : ''}${c.new ? `<div class="new">${c.old ? '→ ' : ''}${esc(c.new)}</div>` : ''}</div>
+   ${c.active ? '<div class="acts"><button class="btn pri sm" data-y>Confirm</button><button class="btn sm" data-n>Cancel</button></div>' : ''}`;
+  d.querySelectorAll('button').forEach(b => b.onclick = async () => {
+    d.querySelectorAll('button').forEach(x => x.disabled = true);
+    await act(b.hasAttribute('data-y') ? '/api/confirm' : '/api/decline', { id: c.id }, null, b.hasAttribute('data-y') ? 'Saving your change…' : 'Cancelling…');
+    d.classList.add('done'); d.querySelector('.acts')?.remove();
+  });
+  return d;
+}
+function chipsEl(chips) {
+  const w = document.createElement('div'); w.className = 'chips';
+  chips.forEach(c => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = c.label; b.onclick = async () => {
+    w.querySelectorAll('button').forEach(x => x.disabled = true);
+    await act('/api/propose', c, `I'll take ${sd(c.start)} at ${at(c.start)}.`, 'Checking that slot…'); w.remove(); }; w.append(b); });
+  return w;
+}
+function showStatus(t) { let s = $('#st'); if (!s) { s = document.createElement('div'); s.id = 'st'; s.className = 'status'; $('#msgs').append(s); } s.innerHTML = `<span class="spin"></span><span>${esc(t)}</span>`; $('#msgs').scrollTop = 1e9; }
+const hideStatus = () => $('#st')?.remove();
+async function act(url, body, echo, status) {
+  if (echo) bubble({ role: 'user', content: echo });
+  showStatus(status);
+  try { const r = await api(url, body); hideStatus(); bubble({ role: 'assistant', content: r.text, meta: { card: r.card && { ...r.card, active: true }, chips: r.chips } }); if (r.refresh) loadAppts(); }
+  catch (e) { hideStatus(); bubble({ role: 'assistant', content: '⚠️ ' + e.message }); }
+}
+async function send(text) {
+  text = (text || '').trim(); if (!text || sending) return;
+  sending = true; $('#inp').value = ''; $('#sb').disabled = true; bubble({ role: 'user', content: text }); showStatus('Understanding your request…');
+  try {
+    const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) });
+    if (res.status === 401) return location.reload();
+    const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '', got = false;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true }); let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === 'status') showStatus(ev.text);
+        else { got = true; hideStatus(); bubble({ role: 'assistant', content: ev.text, meta: { card: ev.card && { ...ev.card, active: true }, chips: ev.chips } }); if (ev.refresh) loadAppts(); }
+      }
+    }
+    if (!got) throw new Error('No response from the server.');
+  } catch (e) { hideStatus(); bubble({ role: 'assistant', content: '⚠️ Could not reach the assistant. Nothing was changed — please try again.' }); }
+  sending = false; $('#sb').disabled = false; $('#inp').focus();
+}
+
+/* ---------- reception ---------- */
+const histLine = h => ({ BOOKED: `Booked${h.actor === 'system' ? '' : ' by ' + h.actor}`, RESCHEDULED: `Rescheduled from ${sd(h.old)} ${at(h.old)} by ${h.actor}`, CANCELLED: `Cancelled by ${h.actor}` })[h.action] || h.action;
+let rows = [];
+function adminView() {
+  app.innerHTML = topbar() + `<div class="adm"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="font-size:28px">Reception</h1><button class="btn bad" id="rs">Reset demo data</button></div>
+   <div class="stats" id="stats"></div>
+   <div class="filters"><label>Doctor<select id="fdoc"><option value="">All doctors</option><option value="nadia">Dr. Nadia Rehman</option><option value="kashif">Dr. Kashif Mir</option><option value="amna">Dr. Amna Farooq</option></select></label>
+   <label>Date<input type="date" id="fdate"></label><label>Status<select id="fst"><option value="">All</option><option>BOOKED</option><option>CANCELLED</option></select></label><button class="btn" id="fclr">Clear filters</button></div>
+   <div class="tw"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>History</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+  $('#lo').onclick = logout;
+  ['fdoc', 'fdate', 'fst'].forEach(i => $('#' + i).onchange = drawRows);
+  $('#fclr').onclick = () => { $('#fdoc').value = $('#fdate').value = $('#fst').value = ''; drawRows(); };
+  $('#rs').onclick = async () => { if (!confirm('Delete all appointments and chats and restore the 3 seed appointments?')) return; await api('/api/admin/reset', {}); toast('Demo data restored'); loadRows(); };
+  loadRows(); timer = setInterval(loadRows, 6000);
+}
+async function loadRows() { try { rows = await api('/api/admin/appointments'); drawRows(); } catch (e) { if (e.status === 401) location.reload(); } }
+function drawRows() {
+  if (!$('#tb')) return;
+  const d = $('#fdoc').value, dt = $('#fdate').value, st = $('#fst').value;
+  const f = rows.filter(a => (!d || a.doctor === d) && (!dt || a.start.startsWith(dt)) && (!st || a.status === st));
+  const b = rows.filter(a => a.status === 'BOOKED');
+  $('#stats').innerHTML = [[b.length, 'Booked appointments'], [rows.length - b.length, 'Cancelled'], [b.filter(a => a.start.startsWith(todayISO)).length, 'Today'], [rows.filter(a => a.history.some(h => h.action === 'RESCHEDULED')).length, 'Rescheduled']].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#tb').innerHTML = f.length ? f.map(a => `<tr><td><b>${esc(a.patient)}</b>${a.reason ? `<div class="hist">${esc(a.reason)}</div>` : ''}</td><td>${esc(a.doctorName)}</td><td>${sd(a.start)} ${a.start.slice(0, 4)}</td><td><b>${at(a.start)}</b></td>
+    <td><span class="tag ${a.status}">${a.status === 'BOOKED' ? 'Booked' : 'Cancelled'}</span></td><td><div class="hist">${a.history.slice().reverse().map(h => `<span>${esc(histLine(h))}</span>`).join('')}</div></td>
+    <td>${a.status === 'BOOKED' ? `<button class="btn sm bad" data-x="${a.id}">Cancel</button>` : ''}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="empty">No appointments match these filters.</td></tr>';
+  $('#tb').querySelectorAll('[data-x]').forEach(x => x.onclick = async () => { if (confirm('Cancel this appointment?')) { await api('/api/admin/cancel', { id: +x.dataset.x }); loadRows(); } });
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  try {
+    const j = await api('/api/me'); me = j.user; today = j.todayLabel;
+    const mo = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const p = today.split(' '); todayISO = `${p[3]}-${String(mo.indexOf(p[2]) + 1).padStart(2, '0')}-${p[1].padStart(2, '0')}`;
+    me.role === 'admin' ? adminView() : patientView();
+    $('#lo').onclick = logout;
+  } catch { loginView(); }
+}
+boot();
+</script>
+</body>
+</html>
